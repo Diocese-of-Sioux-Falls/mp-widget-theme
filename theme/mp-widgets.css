@@ -1,3 +1,13 @@
 /* Diocese of Sioux Falls — Ministry Platform widget theme
    Overrides MP's default widget styling via the `customcss` attribute.
    See README.md for how to embed and how to cut a new release. */
+
+/* CLASS_SELECTORS_APPLY: true — confirmed via login widget, 2026-12-09.
+   The customcss file is loaded as a <link rel="stylesheet"> directly
+   inside the widget's open shadow root (alongside MP's own default
+   stylesheet link), so both :host custom properties and BEM class
+   selectors (.mppw-*, .mpp-*) apply. */
+
+:host {
+  --form-btn-primary-bgcolor: #004C97;
+}
