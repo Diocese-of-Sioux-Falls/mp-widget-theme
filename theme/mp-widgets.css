@@ -29,3 +29,29 @@
 .mppw-component-container {
   font-family: var(--root-font-face);
 }
+
+/* Buttons */
+.mppw-btn {
+  border-radius: 4px;
+  box-shadow: none;
+  font-weight: 700;
+}
+.mppw-btn.secondary {
+  background: #fff;
+  color: #004C97;
+  border: 1.5px solid #004C97;
+}
+.mppw-btn.secondary:hover {
+  background: #F5F8FB;
+}
+
+/* Alerts */
+.mppw-alert {
+  border-radius: 3px;
+  border-left-width: 3px;
+  border-top: none; border-right: none; border-bottom: none;
+}
+.mppw-alert__success { background: #EEF4E4; border-left-color: #86AD3F; }
+.mppw-alert__warning { background: #FBF3DF; border-left-color: #F1BE48; }
+.mppw-alert__danger  { background: #FDEAE8; border-left-color: #FF6D6A; }
+.mppw-alert__info    { background: #E6F6FC; border-left-color: #009CDE; }
