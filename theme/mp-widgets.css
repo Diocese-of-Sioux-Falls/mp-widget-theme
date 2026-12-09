@@ -70,3 +70,17 @@
   border: 1px solid #E3E1DC;
   box-shadow: none;
 }
+
+/* Login widget chrome */
+.mppw-loggedout--username {
+  border: 1px solid #D9D5CE;
+  box-shadow: none;
+}
+.mppw-login--dropdown {
+  background: #fff;
+  border: 1px solid #D9D5CE;
+  box-shadow: none;
+}
+.mppw-login--list-item:hover {
+  background: #F5F8FB;
+}
