@@ -9,5 +9,23 @@
    selectors (.mppw-*, .mpp-*) apply. */
 
 :host {
+  --root-text-color: #2D2926;
+  --root-font-face: 'Source Sans 3', system-ui, sans-serif;
+  --primary: #004C97;
   --form-btn-primary-bgcolor: #004C97;
+  --form-btn-primary-hover: #002855;
+  --form-field-border: #B9C2CC;
+  --form-field-borderradius: 4px;
+  --box-shadow: none;
+  --card-borderRadius: 8px;
+  --card-primaryColor: #004C97;
+  --card-row-borderRadius: 8px;
+}
+
+/* MP's default .mppw-component-container rule hardcodes font-family
+   rather than reading --root-font-face, so it needs a direct override
+   to actually pick up the brand font (confirmed empirically — the
+   :host custom property alone had no effect on this element). */
+.mppw-component-container {
+  font-family: var(--root-font-face);
 }
