@@ -55,3 +55,18 @@
 .mppw-alert__warning { background: #FBF3DF; border-left-color: #F1BE48; }
 .mppw-alert__danger  { background: #FDEAE8; border-left-color: #FF6D6A; }
 .mppw-alert__info    { background: #E6F6FC; border-left-color: #009CDE; }
+
+/* Form fields. background-color only (not the `background` shorthand):
+   a <select>'s .mppw-form-field__control carries a background-image for
+   its dropdown arrow from a more specific default rule — the shorthand
+   would silently clear that icon if it ever won the specificity battle. */
+.mppw-form-field__control {
+  background-color: #fff;
+  border: 1px solid #B9C2CC;
+}
+
+/* Cards */
+.mpp-card {
+  border: 1px solid #E3E1DC;
+  box-shadow: none;
+}
