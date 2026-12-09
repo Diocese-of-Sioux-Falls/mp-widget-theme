@@ -2,3 +2,4 @@
 Thumbs.db
 *.log
 .superpowers/
+node_modules/

@@ -6,11 +6,12 @@ A CSS override for Ministry Platform's built-in embeddable widgets, delivered vi
 
 ## Local testing
 
-Serve the repo root on any static port and open `test/harness.html`. It
-embeds `<mpp-user-login>` and `<mpp-event-finder>` with `customcss`
-pointed at `http://localhost:8080/theme/mp-widgets.css`, confirm the
-login button and event cards render with the new flat/bordered look
-instead of MP's default shadowed blue.
+Serve the repo root on **port 8080 specifically** (e.g. `python -m
+http.server 8080`) and open `test/harness.html` — the harness's
+`customcss` attributes are hardcoded to `http://localhost:8080/...`, so
+a different port needs those URLs edited too. Confirm the login button
+and event cards render with the new flat/bordered look instead of MP's
+default shadowed blue.
 
 **CORS note:** Ministry Platform's sandbox API (`GetCustomStyles`,
 `GetSiteInfo`, `GetLabels`, the CSRF endpoint) only allows requests from
@@ -21,6 +22,12 @@ flag) works around this for local testing only; it has no bearing on
 production, which runs on an origin MP already allows. This does **not**
 affect the `customcss` mechanism itself, which loads via a `<link>` tag
 and isn't subject to that CORS policy either way.
+
+**Safety note:** never browse normally in a profile launched this way —
+disabling web security removes a real security boundary for every site
+that browser instance visits, not just the local harness. Use a
+throwaway profile dedicated to this testing, e.g. Chromium's
+`--user-data-dir=/tmp/mp-theme-testing`, and close it when done.
 
 ## Adding this to a widget
 
@@ -38,6 +45,24 @@ loads:
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 ```
+
+## Automated verification
+
+`test/verify.js` drives a real headless browser against the real MP
+sandbox widgets (login + event-finder, both reachable without
+credentials) and asserts computed styles directly — colors, shadows,
+border-radius, the focus ring, and that `customcss` 404ing falls back
+to MP's own styling gracefully rather than breaking. Run it after a
+one-time setup:
+
+```bash
+npm install   # pulls in Playwright, used only by this script
+python -m http.server 8080   # serve the repo root; the harness's customcss URLs assume this port
+npm run verify
+```
+
+Run it after any change to `theme/mp-widgets.css`, before cutting a new
+release.
 
 ## Confirming the override actually applied
 
@@ -87,18 +112,13 @@ After any change to `theme/mp-widgets.css`:
 ## Scope & known gaps
 
 - This stylesheet covers the selectors confirmed during this build:
-  buttons, alerts, form fields, cards, and login chrome. The full MP
-  default stylesheet (`mppw-widgetstyles.css`, ~123KB) has more
-  selectors than were read during this project — extending coverage
-  (tags/pills, per-widget edge cases like mission trips or household)
-  is a reasonable future iteration, not required for this release.
-- A `<select>`-based `.mppw-form-field__control` (e.g. the campus
-  dropdown in `mpp-event-finder`) keeps MP's own default fill color —
-  a more specific default rule for selects beats this file's
-  `background-color` override. The border color and flat shape still
-  apply; only the fill is MP's default near-white rather than pure
-  white. Non-select form controls get the full override.
+  buttons, alerts (including their icons), form fields, cards, dropdown
+  menus, and login chrome. The full MP default stylesheet
+  (`mppw-widgetstyles.css`, ~123KB) has more selectors than were read
+  during this project — extending coverage (tags/pills, per-widget edge
+  cases like mission trips or household) is a reasonable future
+  iteration, not required for this release.
 
 ## Not verified here
 
-The signed-in dropdown menu, and every widget requiring authentication or live MP data (giving, invoices, profile, groups, registration forms), were not visually verified during this build — the implementer had no sandbox login. Confirm these against a real logged-in session before rolling onto production pages.
+The signed-in dropdown menu, and every widget requiring authentication or live MP data (giving, invoices, profile, groups, registration forms), were not visually verified during this build — the implementer had no sandbox login. In particular, a long display name in the signed-in login dropdown (overflow behavior) could not be checked without a real session. Confirm these against a real logged-in session before rolling onto production pages.

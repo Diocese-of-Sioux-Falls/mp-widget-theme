@@ -6,7 +6,14 @@
    The customcss file is loaded as a <link rel="stylesheet"> directly
    inside the widget's open shadow root (alongside MP's own default
    stylesheet link), so both :host custom properties and BEM class
-   selectors (.mppw-*, .mpp-*) apply. */
+   selectors (.mppw-*, .mpp-*) apply.
+
+   Load order matters: MP's own stylesheet <link> is first in the shadow
+   root, this file's <link> is appended after it. A rule here at equal
+   specificity to one of MP's own wins purely on source order — if MP
+   ever starts appending its own stylesheet last instead, equal-
+   specificity rules here would stop winning and would need !important
+   or higher-specificity selectors instead. */
 
 :host {
   --root-text-color: #2D2926;
@@ -32,6 +39,10 @@
   --card-boxShadow: none;
   --innerPage-boxShadow: none;
   --card-row-background-expanded: #fff;
+  /* select.mppw-form-field__control sets its own background-color via
+     this token with !important — overriding the token (rather than
+     fighting !important with our own) is the only way to reach it. */
+  --form-field-bgcolor--active: #fff;
 }
 
 /* MP's default .mppw-component-container rule hardcodes font-family
@@ -51,7 +62,7 @@
 .mppw-btn.secondary {
   background: #fff;
   color: #004C97;
-  border: 1.5px solid #004C97;
+  border: 2px solid #004C97;
 }
 .mppw-btn.secondary:hover {
   background: #F5F8FB;
@@ -67,6 +78,13 @@
 .mppw-alert__warning { background: #FBF3DF; border-left-color: #F1BE48; }
 .mppw-alert__danger  { background: #FDEAE8; border-left-color: #FF6D6A; }
 .mppw-alert__info    { background: #E6F6FC; border-left-color: #009CDE; }
+/* MP's own alert icons keep their own colors by default (a masked SVG
+   tinted via background-color); the warning icon already picks up our
+   palette for free via --root-text-color, these three need a direct
+   override. */
+.mppw-alert__success > .mppw-alert__icon { background-color: #86AD3F; }
+.mppw-alert__info    > .mppw-alert__icon { background-color: #009CDE; }
+.mppw-alert__danger  > .mppw-alert__icon { background-color: #FF6D6A; }
 
 /* Form fields. background-color only (not the `background` shorthand):
    a <select>'s .mppw-form-field__control carries a background-image for
@@ -75,12 +93,18 @@
 .mppw-form-field__control {
   background-color: #fff;
   border: 1px solid #B9C2CC;
+  /* Not `inherit`: .mppw-form-wrapper (an ancestor) hardcodes Helvetica,
+     breaking the inheritance chain before it reaches here — same class
+     of issue as .mppw-component-container above, same fix: reference
+     the token directly. */
+  font-family: var(--root-font-face);
 }
 
 /* Cards */
 .mpp-card {
   border: 1px solid #E3E1DC;
   box-shadow: none;
+  border-radius: var(--card-borderRadius);
 }
 
 /* Dropdown menu (used by several widgets, e.g. row-level actions) */

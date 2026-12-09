@@ -1,0 +1,11 @@
+{
+  "name": "mp-widget-theme",
+  "private": true,
+  "description": "CSS theme for Ministry Platform's built-in widgets. No build step — this only pins a dev-time tool for test/verify.js.",
+  "scripts": {
+    "verify": "node test/verify.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.0"
+  }
+}
