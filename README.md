@@ -35,7 +35,7 @@ Add the `customcss` attribute to **every** widget tag embedded on the
 site — there is no site-wide default:
 
 ```html
-<mpp-event-finder customcss="https://cdn.jsdelivr.net/gh/Diocese-of-Sioux-Falls/mp-widget-theme@v1.1.0/theme/mp-widgets.css"></mpp-event-finder>
+<mpp-event-finder customcss="https://cdn.jsdelivr.net/gh/Diocese-of-Sioux-Falls/mp-widget-theme@v1.2.0/theme/mp-widgets.css"></mpp-event-finder>
 ```
 
 Also add this to any page that embeds a widget, so the brand font
