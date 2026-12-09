@@ -39,17 +39,50 @@ loads:
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 ```
 
+## Confirming the override actually applied
+
+`customcss` fails silently — a typo'd tag or a 404'd URL just leaves MP's
+default styling in place, with no error visible on the page. After
+adding or changing a `customcss` attribute, confirm it for real:
+
+1. Open DevTools on the page, find the widget's element in the Elements
+   panel, and expand its `#shadow-root (open)`.
+2. Confirm a `<link rel="stylesheet" href="...mp-widgets.css">` (or
+   your jsDelivr URL) is present inside it, and check the Network tab
+   that request returned `200`, not `404`.
+3. Spot-check one computed style on a real element — e.g. a primary
+   button's background should compute to `rgb(0, 76, 151)` (`#004C97`),
+   not MP's default `rgb(74, 149, 236)`.
+
 ## Cutting a new release
 
-After any change to `theme/mp-widgets.css`, bump a version, tag it, and
-push the tag — jsDelivr serves a new tag immediately but caches a given
-tag's content for a long time, so a content change always needs a new
-tag, never a re-push of an old one.
+After any change to `theme/mp-widgets.css`:
 
-```bash
-git tag vX.Y.Z
-git push origin vX.Y.Z
-```
+1. Bump a version, tag it, and push the tag:
+
+   ```bash
+   git tag vX.Y.Z
+   git push origin vX.Y.Z
+   ```
+
+   jsDelivr serves a new tag immediately but caches a given tag's
+   content for a long time, so a content change always needs a new tag,
+   never a re-push of an old one. If a `cdn.jsdelivr.net` URL for a tag
+   you just pushed still 404s, it's most likely a stale cached 404 from
+   before the tag existed (jsDelivr caches a 404 response for about 10
+   minutes) — force a refresh with the purge API instead of waiting it
+   out:
+
+   ```bash
+   curl "https://purge.jsdelivr.net/gh/Diocese-of-Sioux-Falls/mp-widget-theme@vX.Y.Z/theme/mp-widgets.css"
+   ```
+
+2. **Update every embed.** Because each widget tag pins an exact tag in
+   its `customcss` URL (`.../mp-widget-theme@vX.Y.Z/...`), a new release
+   changes nothing on the live site until every `customcss` attribute on
+   every page is edited to the new version — there is no "always latest"
+   URL this project uses. Use "Confirming the override actually
+   applied" above, on each page, after updating them.
 
 ## Scope & known gaps
 

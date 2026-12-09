@@ -14,12 +14,24 @@
   --primary: #004C97;
   --form-btn-primary-bgcolor: #004C97;
   --form-btn-primary-hover: #002855;
+  --form-btn-primary-active: #002855;
+  --form-btn-secondary-text: #004C97;
+  --form-btn-secondary-hover: #F5F8FB;
+  --form-btn-secondary-active: #E3ECF5;
   --form-field-border: #B9C2CC;
   --form-field-borderradius: 4px;
+  --form-field-border--active: #004C97;
+  --form-field-boxshadow--active: 0 0 0 2px rgba(0, 76, 151, 0.25);
   --box-shadow: none;
   --card-borderRadius: 8px;
   --card-primaryColor: #004C97;
   --card-row-borderRadius: 8px;
+  /* Named in the spec as hooks to flatten: remove MP's default card,
+     card-multiselect and inner-page shadows, and the white-to-tint
+     gradient .mpp-card-row--main paints on its expanded state. */
+  --card-boxShadow: none;
+  --innerPage-boxShadow: none;
+  --card-row-background-expanded: #fff;
 }
 
 /* MP's default .mppw-component-container rule hardcodes font-family
@@ -71,16 +83,46 @@
   box-shadow: none;
 }
 
-/* Login widget chrome */
+/* Dropdown menu (used by several widgets, e.g. row-level actions) */
+.mppw-dropdown-content {
+  box-shadow: none;
+  border: 1px solid #D9D5CE;
+}
+
+/* Login widget chrome. MP's own .mppw-loggedout--username/.mppw-login--container
+   rules set `color` directly (brand blue, not ours) with no var to hook —
+   confirmed by reading the default stylesheet — so the text color needs a
+   direct override here too, not just the border. */
+.mppw-login--container,
 .mppw-loggedout--username {
+  color: #004C97;
   border: 1px solid #D9D5CE;
   box-shadow: none;
+  padding: 6px 12px;
+}
+.mppw-login--container:hover,
+.mppw-login--container:focus,
+.mppw-loggedout--username:hover,
+.mppw-loggedout--username:focus,
+.mppw-login--container:active,
+.mppw-loggedout--username:active {
+  color: #002855;
 }
 .mppw-login--dropdown {
   background: #fff;
   border: 1px solid #D9D5CE;
   box-shadow: none;
 }
-.mppw-login--list-item:hover {
+/* MP paints the hover/active state on the inner <a>, which fills the
+   <li> completely — a rule on .mppw-login--list-item itself (as this
+   file previously had) never shows, since nothing of the <li>'s own
+   background is visible underneath. */
+.mppw-login--list-item a:hover,
+.mppw-login--list-item a:focus {
   background: #F5F8FB;
+  color: #004C97;
+}
+.mppw-login--list-item a:active {
+  background: #E3ECF5;
+  color: #002855;
 }
