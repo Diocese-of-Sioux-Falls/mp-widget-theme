@@ -502,7 +502,7 @@ git commit -m "feat: login widget chrome overrides"
 
 **Files:**
 - Modify: `README.md` (fill in the remaining section stubs from Task 1)
-- Create: GitHub repo `Diocese-of-Sioux-Falls/<repo-name>`
+- Create: GitHub repo `Diocese-of-Sioux-Falls/mp-widget-theme`
 
 **Interfaces:**
 - Consumes: the finished `theme/mp-widgets.css` from Tasks 3-6.
@@ -520,7 +520,7 @@ default shadowed blue.
 Document the exact pattern, with a real jsDelivr URL template:
 
 ```html
-<mpp-event-finder customcss="https://cdn.jsdelivr.net/gh/Diocese-of-Sioux-Falls/<repo-name>@v1.0.0/theme/mp-widgets.css"></mpp-event-finder>
+<mpp-event-finder customcss="https://cdn.jsdelivr.net/gh/Diocese-of-Sioux-Falls/mp-widget-theme@v1.0.0/theme/mp-widgets.css"></mpp-event-finder>
 ```
 
 Note: the attribute must be added to **every** widget tag embedded on
@@ -543,11 +543,8 @@ git push origin v1.0.0
 - [ ] **Step 4: Create the GitHub repo**
 
 ```bash
-gh repo create Diocese-of-Sioux-Falls/<repo-name> --private --source=. --remote=origin
+gh repo create Diocese-of-Sioux-Falls/mp-widget-theme --private --source=. --remote=origin
 ```
-
-(Confirm the exact `<repo-name>` with the project owner before this
-step if it wasn't already settled — this plan does not fix one.)
 
 - [ ] **Step 5: Push and tag the first release**
 
@@ -559,7 +556,7 @@ git push origin v1.0.0
 
 - [ ] **Step 6: Verify the public jsDelivr URL resolves**
 
-Fetch `https://cdn.jsdelivr.net/gh/Diocese-of-Sioux-Falls/<repo-name>@v1.0.0/theme/mp-widgets.css`
+Fetch `https://cdn.jsdelivr.net/gh/Diocese-of-Sioux-Falls/mp-widget-theme@v1.0.0/theme/mp-widgets.css`
 (e.g. via `curl -I`) and confirm `HTTP 200` with `content-type: text/css`.
 
 - [ ] **Step 7: Confirm graceful fallback when the stylesheet is
